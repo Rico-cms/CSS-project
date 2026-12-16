@@ -1,91 +1,75 @@
-:root {
-    color-scheme: light;
-    --portfolio-text-color: #17211d;
-    --portfolio-muted-text-color: #64716b;
-    --portfolio-background-color: #f5f5ef;
-    --portfolio-surface-color: #fffefa;
-    --portfolio-divider-color: #dce1d8;
-    --portfolio-accent-color: #e8794b;
-    --creator-tools-project-color: #dce8ed;
-    --learning-project-color: #dce8d7;
-    --portfolio-font-family: "Roboto", sans-serif;
-}
-
 * {
     box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
-}
-
 body.portfolio-page {
     margin: 0;
-    background: var(--portfolio-background-color);
-    color: var(--portfolio-text-color);
-    font-family: var(--portfolio-font-family);
+    background: #f4f4f4;
+    color: #333;
+    font-family: "Roboto", sans-serif;
     line-height: 1.6;
 }
 
 a {
-    color: inherit;
+    color: #333;
     text-decoration: none;
 }
 
 .portfolio-header {
-    position: sticky;
-    z-index: 10;
-    top: 0;
-    border-bottom: 1px solid rgb(23 33 29 / 8%);
-    background: rgb(245 245 239 / 92%);
-    backdrop-filter: blur(14px);
+    padding: 15px;
+    border-bottom: 2px solid #e8794b;
+    background: #fff;
+    text-align: center;
 }
 
 .portfolio-primary-navigation {
-    display: flex;
-    width: min(1120px, calc(100% - 3rem));
-    min-height: 76px;
+    max-width: 1000px;
     margin: 0 auto;
-    align-items: center;
-    justify-content: space-between;
 }
 
 .portfolio-brand-mark {
-    font-size: 1.3rem;
-    font-weight: 900;
-    letter-spacing: -0.08em;
+    display: inline-block;
+    margin-right: 25px;
+    font-size: 22px;
+    font-weight: bold;
 }
 
-.portfolio-brand-mark span {
-    color: var(--portfolio-accent-color);
+.portfolio-brand-mark span,
+.portfolio-introduction-name span,
+.about-me-heading h2 span,
+.project-showcase-heading h2 span,
+.professional-experience-heading h2 span,
+.contact-invitation-heading h2 span {
+    color: #e8794b;
 }
 
 .portfolio-navigation-links {
-    display: flex;
+    display: inline;
     margin: 0;
     padding: 0;
-    gap: clamp(1rem, 3vw, 2.5rem);
     list-style: none;
+}
+
+.portfolio-navigation-links li {
+    display: inline-block;
+    margin: 0 10px;
 }
 
 .portfolio-navigation-links a,
 .portfolio-footer a {
-    font-size: 0.88rem;
-    font-weight: 500;
-    transition: color 160ms ease;
+    font-size: 14px;
 }
 
 .portfolio-navigation-links a:hover,
 .portfolio-footer a:hover,
 .github-profile-link:hover {
-    color: var(--portfolio-accent-color);
+    color: #e8794b;
 }
 
-.portfolio-main-content,
-.portfolio-footer {
-    width: min(1120px, calc(100% - 3rem));
-    margin: 0 auto;
+.portfolio-main-content {
+    width: 85%;
+    max-width: 1000px;
+    margin: 20px auto;
 }
 
 .portfolio-introduction-section,
@@ -93,175 +77,114 @@ a {
 .project-showcase-section,
 .professional-experience-section,
 .contact-invitation-section {
-    padding: clamp(5rem, 10vw, 8rem) 0;
-    border-bottom: 1px solid var(--portfolio-divider-color);
+    margin: 20px 0;
+    padding: 30px;
+    border: 1px solid #ddd;
+    background: #fff;
 }
 
 .portfolio-introduction-section {
-    position: relative;
-    min-height: min(720px, calc(100vh - 76px));
-    display: flex;
-    overflow: hidden;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
+    text-align: center;
 }
 
 .portfolio-heading-label {
-    margin: 0 0 1.25rem;
-    color: var(--portfolio-accent-color);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    margin: 0 0 10px;
+    color: #e8794b;
+    font-size: 13px;
+    font-weight: bold;
 }
 
 .portfolio-introduction-name {
-    position: relative;
-    z-index: 1;
-    margin: 0;
-    font-size: clamp(3.5rem, 9vw, 7.5rem);
-    font-weight: 900;
-    letter-spacing: -0.075em;
-    line-height: 0.94;
-}
-
-.portfolio-introduction-name span,
-.about-me-heading h2 span,
-.project-showcase-heading h2 span,
-.professional-experience-heading h2 span,
-.contact-invitation-heading h2 span {
-    color: var(--portfolio-accent-color);
+    margin: 10px 0;
+    font-size: 42px;
 }
 
 .portfolio-introduction-role {
-    margin: 1.6rem 0 0;
-    font-size: clamp(1rem, 2vw, 1.35rem);
-    font-weight: 500;
+    margin: 10px 0;
+    font-size: 22px;
 }
 
 .portfolio-introduction-summary {
-    max-width: 430px;
-    margin: 0.55rem 0 1.75rem;
-    color: var(--portfolio-muted-text-color);
+    margin: 10px auto 20px;
+    color: #666;
 }
 
 .portfolio-introduction-monogram {
-    position: absolute;
-    right: -0.06em;
-    bottom: -0.24em;
-    color: rgb(23 33 29 / 3.5%);
-    font-size: clamp(16rem, 41vw, 35rem);
-    font-weight: 900;
-    letter-spacing: -0.12em;
-    line-height: 1;
-    pointer-events: none;
+    display: none;
 }
 
 .portfolio-primary-action {
-    display: inline-flex;
-    min-height: 50px;
-    padding: 0.8rem 1.25rem;
-    border: 0;
-    align-items: center;
-    justify-content: center;
-    gap: 1.5rem;
-    font: 700 0.9rem var(--portfolio-font-family);
-    cursor: pointer;
-    transition: transform 160ms ease, background 160ms ease;
-}
-
-.portfolio-primary-action:hover {
-    transform: translateY(-2px);
+    display: inline-block;
+    padding: 10px 16px;
+    font-weight: bold;
 }
 
 .portfolio-primary-action-dark {
-    background: var(--portfolio-text-color);
-    color: var(--portfolio-surface-color);
+    background: #333;
+    color: #fff;
 }
 
 .portfolio-primary-action-dark:hover {
-    background: var(--portfolio-accent-color);
+    background: #e8794b;
 }
 
 .about-me-heading h2,
 .project-showcase-heading h2,
 .professional-experience-heading h2,
 .contact-invitation-heading h2 {
-    margin: 0;
-    font-size: clamp(2.5rem, 6vw, 4.7rem);
-    font-weight: 900;
-    letter-spacing: -0.07em;
-    line-height: 1.04;
+    margin: 0 0 15px;
+    font-size: 30px;
 }
 
 .about-me-content {
-    display: grid;
-    margin-top: 3rem;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    align-items: start;
-    gap: clamp(2rem, 7vw, 7rem);
+    text-align: center;
 }
 
 .about-me-description {
-    max-width: 410px;
-    margin: 0;
-    color: var(--portfolio-muted-text-color);
-    font-size: 1.1rem;
+    max-width: 650px;
+    margin: 15px auto 25px;
+    color: #666;
+    text-align: left;
 }
 
 .introduction-video-panel {
-    padding: 1rem;
-    background: var(--portfolio-surface-color);
+    max-width: 600px;
+    margin: 20px auto 0;
+    padding: 15px;
+    background: #f4f4f4;
 }
 
 .introduction-video-panel h3,
 .employment-history-heading,
 .professional-skills-heading {
-    margin: 0 0 1rem;
-    font-size: 1rem;
-    font-weight: 700;
+    margin: 0 0 12px;
+    font-size: 18px;
 }
 
 .introduction-video-panel video {
-    display: block;
     width: 100%;
-    max-height: 400px;
-    background: #17211d;
 }
 
 .project-showcase-heading-row {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 2rem;
+    margin-bottom: 20px;
 }
 
 .github-profile-link {
-    padding-bottom: 0.6rem;
-    font-size: 0.9rem;
-    font-weight: 700;
-    transition: color 160ms ease;
+    font-weight: bold;
 }
 
 .portfolio-project-list {
-    display: grid;
-    margin-top: 3rem;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem;
+    text-align: center;
 }
 
 .portfolio-project {
-    display: flex;
-    min-height: 260px;
-    padding: clamp(1.4rem, 3vw, 2.2rem);
-    flex-direction: column;
-    justify-content: flex-end;
-    transition: transform 180ms ease;
-}
-
-.portfolio-project:hover {
-    transform: translateY(-5px);
+    display: inline-block;
+    width: 30%;
+    min-height: 200px;
+    margin: 1%;
+    padding: 20px;
+    text-align: left;
+    vertical-align: top;
 }
 
 .portfolio-project--education {
@@ -269,217 +192,125 @@ a {
 }
 
 .portfolio-project--creator-tools {
-    background: var(--creator-tools-project-color);
+    background: #dce8ed;
 }
 
 .portfolio-project--learning {
-    background: var(--learning-project-color);
+    background: #dce8d7;
 }
 
 .portfolio-project-category {
-    margin-bottom: auto;
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
+    font-size: 12px;
+    font-weight: bold;
 }
 
 .portfolio-project-title {
-    margin: 2.5rem 0 0.4rem;
-    font-size: clamp(1.4rem, 2.8vw, 2rem);
-    font-weight: 900;
-    letter-spacing: -0.05em;
+    margin: 35px 0 5px;
+    font-size: 22px;
 }
 
 .portfolio-project-summary {
-    max-width: 240px;
     margin: 0;
-    color: #48534e;
+    color: #555;
 }
 
 .professional-experience-content {
-    display: grid;
-    margin-top: 3rem;
-    grid-template-columns: 1.2fr 0.8fr;
-    gap: clamp(2rem, 7vw, 7rem);
+    text-align: left;
+}
+
+.professional-experience-content > div {
+    display: inline-block;
+    width: 48%;
+    vertical-align: top;
 }
 
 .employment-history-table {
     width: 100%;
     border-collapse: collapse;
-    text-align: left;
 }
 
 .employment-history-table th,
 .employment-history-table td {
-    padding: 1rem 0.75rem 1rem 0;
-    border-bottom: 1px solid var(--portfolio-divider-color);
-    vertical-align: top;
-}
-
-.employment-history-table th {
-    color: var(--portfolio-muted-text-color);
-    font-size: 0.76rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    padding: 10px;
+    border: 1px solid #ddd;
+    text-align: left;
 }
 
 .professional-skills-list {
-    display: flex;
     margin: 0;
-    padding: 0;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-    list-style: none;
+    padding-left: 20px;
 }
 
-.professional-skills-list li {
-    padding: 0.65rem 0.9rem;
-    border: 1px solid var(--portfolio-divider-color);
-    background: var(--portfolio-surface-color);
-    font-size: 0.88rem;
-}
-
-.contact-invitation-section {
-    display: grid;
-    grid-template-columns: 0.9fr 1.1fr;
-    align-items: start;
-    gap: clamp(2rem, 7vw, 7rem);
+.contact-invitation-heading {
+    margin-bottom: 20px;
 }
 
 .contact-message-form {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem;
+    width: 100%;
 }
 
 .contact-message-field {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
+    display: inline-block;
+    width: 48%;
+    margin: 0 1% 15px 0;
+    vertical-align: top;
 }
 
 .contact-message-field-full-width {
-    grid-column: 1 / -1;
+    width: 98%;
 }
 
 .contact-message-field label {
-    font-size: 0.8rem;
-    font-weight: 700;
+    display: block;
+    margin-bottom: 5px;
 }
 
 .contact-message-field input,
 .contact-message-field textarea {
     width: 100%;
-    padding: 0.9rem 1rem;
-    border: 1px solid var(--portfolio-divider-color);
-    border-radius: 0;
-    outline: none;
-    background: var(--portfolio-surface-color);
-    color: var(--portfolio-text-color);
-    font: 400 0.95rem var(--portfolio-font-family);
+    padding: 10px;
+    border: 1px solid #ccc;
+    font: 14px "Roboto", sans-serif;
+}
+
+.contact-message-field textarea {
     resize: vertical;
 }
 
-.contact-message-field input:focus,
-.contact-message-field textarea:focus {
-    border-color: var(--portfolio-accent-color);
-    box-shadow: 0 0 0 2px rgb(232 121 75 / 14%);
-}
-
-.contact-message-form .portfolio-primary-action {
-    justify-self: start;
-}
-
 .portfolio-footer {
-    display: flex;
-    min-height: 90px;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    color: var(--portfolio-muted-text-color);
-    font-size: 0.82rem;
+    padding: 15px;
+    background: #fff;
+    color: #666;
+    text-align: center;
 }
 
 .portfolio-footer p {
-    margin: 0;
+    display: inline-block;
+    margin: 0 15px;
 }
 
-@media (max-width: 700px) {
-    .portfolio-primary-navigation,
-    .portfolio-main-content,
-    .portfolio-footer {
-        width: min(100% - 2rem, 1120px);
+@media (max-width: 650px) {
+    .portfolio-main-content {
+        width: 95%;
     }
 
-    .portfolio-primary-navigation {
-        min-height: 68px;
+    .portfolio-introduction-name {
+        font-size: 34px;
     }
 
-    .portfolio-navigation-links {
-        gap: clamp(0.65rem, 3vw, 1rem);
-    }
-
-    .portfolio-navigation-links a {
-        font-size: 0.75rem;
-    }
-
-    .about-me-content,
-    .professional-experience-content,
-    .contact-invitation-section {
-        grid-template-columns: 1fr;
-    }
-
-    .portfolio-project-list {
-        grid-template-columns: 1fr;
-    }
-
-    .portfolio-project {
-        min-height: 220px;
-    }
-}
-
-@media (max-width: 430px) {
-    .portfolio-primary-navigation,
-    .project-showcase-heading-row,
-    .portfolio-footer {
-        align-items: flex-start;
-    }
-
-    .portfolio-primary-navigation {
-        padding: 0.8rem 0;
-        flex-direction: column;
-        gap: 0.6rem;
-    }
-
-    .portfolio-navigation-links {
+    .portfolio-project,
+    .professional-experience-content > div {
+        display: block;
         width: 100%;
-        justify-content: space-between;
-        gap: 0.4rem;
+        margin: 10px 0;
     }
 
-    .portfolio-navigation-links a {
-        font-size: 0.7rem;
-    }
-
-    .project-showcase-heading-row,
-    .portfolio-footer {
-        flex-direction: column;
-    }
-
-    .contact-message-form {
-        grid-template-columns: 1fr;
-    }
-
+    .contact-message-field,
     .contact-message-field-full-width {
-        grid-column: auto;
+        width: 100%;
     }
-}
 
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        scroll-behavior: auto !important;
-        transition-duration: 0.01ms !important;
+    .portfolio-navigation-links li {
+        margin: 0 5px;
     }
 }
